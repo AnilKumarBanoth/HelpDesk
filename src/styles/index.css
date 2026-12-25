@@ -1,0 +1,188 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Inter;
+}
+
+* {
+  box-sizing: border-box;
+  line-height: normal;
+  font-family: inherit;
+  margin: unset;
+}
+
+/* Quick Actions card fixes */
+.quick-actions,
+.quick-actions.card {
+  background: rgba(255,255,255,0.04); /* subtle card bg */
+  border: 1px solid rgba(255,255,255,0.06);
+  color: var(--text-color, #ffffff);
+  padding: 12px;
+  border-radius: 8px;
+}
+
+/* Title contrast / color fix */
+.quick-actions__title,
+.quick-actions .card-title,
+.quick-actions h3 {
+  color: #e6eef8; /* readable light-blue-ish title */
+  font-weight: 600;
+  margin: 0 0 8px 0;
+  text-shadow: 0 1px 0 rgba(0,0,0,0.35);
+}
+
+/* Quick Actions interactive button/link styles */
+.quick-actions a,
+.quick-actions button,
+.quick-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: transparent;
+  color: #cfe8ff;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 160ms ease, transform 120ms ease, box-shadow 160ms ease, border-color 160ms ease;
+  user-select: none;
+}
+
+/* Hover / focus */
+.quick-actions a:hover,
+.quick-actions button:hover,
+.quick-actions .btn:hover {
+  background: rgba(207,232,255,0.06);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(2,6,23,0.35);
+  border-color: rgba(207,232,255,0.12);
+}
+
+/* Focus visible for keyboard users */
+.quick-actions a:focus-visible,
+.quick-actions button:focus-visible,
+.quick-actions .btn:focus-visible {
+  outline: 3px solid rgba(99,102,241,0.12);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px rgba(99,102,241,0.06);
+}
+
+/* Active / pressed */
+.quick-actions a:active,
+.quick-actions button:active,
+.quick-actions .btn:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 12px rgba(2,6,23,0.35);
+  background: rgba(207,232,255,0.08);
+}
+
+/* Disabled state */
+.quick-actions a[aria-disabled="true"],
+.quick-actions button:disabled,
+.quick-actions .btn[disabled] {
+  opacity: 0.48;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+/* Small icon spacing inside buttons */
+.quick-actions a svg,
+.quick-actions button svg,
+.quick-actions .btn svg {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Reduce motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .quick-actions a,
+  .quick-actions button,
+  .quick-actions .btn {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* If you use Tailwind-like utility classes, force override when needed */
+.quick-actions .text-muted-foreground {
+  color: rgba(255,255,255,0.72) !important;
+}
+
+/* View Report button styles */
+.btn-view-report {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: linear-gradient(90deg, rgba(99,102,241,0.15), rgba(59,130,246,0.12));
+  color: #eaf2ff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 180ms ease, opacity 160ms ease;
+  box-shadow: 0 6px 20px rgba(2,6,23,0.35);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  text-decoration: none;
+}
+
+/* Icon inside button */
+.btn-view-report__icon {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  vertical-align: middle;
+  fill: currentColor;
+  opacity: 0.95;
+  transform-origin: center;
+}
+
+/* Hover / active */
+.btn-view-report:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 10px 30px rgba(2,6,23,0.45);
+  opacity: 1;
+}
+.btn-view-report:active {
+  transform: translateY(0) scale(0.995);
+}
+
+/* Focus visible for keyboard users */
+.btn-view-report:focus-visible {
+  outline: 3px solid rgba(99,102,241,0.18);
+  outline-offset: 3px;
+}
+
+/* Disabled */
+.btn-view-report[disabled],
+.btn-view-report[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Small loading spinner */
+.btn-view-report__spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.18);
+  border-top-color: rgba(255,255,255,0.9);
+  animation: vr-spin 800ms linear infinite;
+}
+@keyframes vr-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Optional compact variant */
+.btn-view-report--compact {
+  padding: 8px 10px;
+  gap: 8px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+}
